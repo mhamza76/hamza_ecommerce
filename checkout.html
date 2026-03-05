@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - MH Digital Store</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="cart.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-gem" style="color: var(--diamond);"></i>
+                <span>MH Digital</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="gold.html" class="nav-link">Gold Package</a>
+                <a href="diamond.html" class="nav-link">Diamond Package</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+            <div class="header-actions" style="display: flex; align-items: center; gap: 20px;">
+                <a href="https://wa.me/923076721558" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> +92 307 6721558
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="padding-bottom: 40px;">
+            <div class="container">
+                <h1>Complete Your Order</h1>
+                <p>Verify your selected packages and proceed to payment.</p>
+            </div>
+        </section>
+
+        <section class="container" style="margin-bottom: 100px;">
+            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px;">
+                <!-- Order Summary -->
+                <div class="glass" style="padding: 40px; border-radius: 32px;">
+                    <h2 style="margin-bottom: 30px; font-size: 1.8rem;">1. Review Your Cart</h2>
+                    <div id="checkout-items" style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Items will be injected here by cart.js -->
+                        <div style="text-align: center; color: var(--text-secondary); padding: 40px;">
+                            Your cart is empty. <a href="index.html" style="color: var(--diamond-primary);">Browse
+                                packages</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Info -->
+                <div class="glass" style="padding: 40px; border-radius: 32px; height: fit-content;">
+                    <h2 style="margin-bottom: 30px; font-size: 1.8rem;">2. Payment Details</h2>
+
+                    <div
+                        style="background: rgba(255,255,255,0.03); padding: 20px; border-radius: 20px; border: 1px solid var(--border-light); margin-bottom: 24px;">
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 15px;">Send the total
+                            amount to:</p>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>JazzCash / EasyPaisa</span>
+                                <span style="font-weight: bold; color: var(--gold-primary);">0307 6721558</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Account Name</span>
+                                <span style="font-weight: bold;">Muhammad Hamza</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <h4 style="font-size: 1.1rem; margin-bottom: 15px;">Order Total</h4>
+                        <div
+                            style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">
+                            <span>Total</span>
+                            <span id="checkout-total">PKR 0</span>
+                        </div>
+                    </div>
+
+                    <a href="#" id="whatsapp-order-btn" class="btn btn-whatsapp"
+                        style="width: 100%; height: 60px; font-size: 1.1rem;">
+                        <i class="fab fa-whatsapp"></i> Order & Send Proof
+                    </a>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); text-align: center; margin-top: 15px;">
+                        After clicking, you will be redirected to WhatsApp to send your payment screenshot and receive
+                        your digital links.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 MH Digital Store. Secure Digital Delivery System.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCheckout();
+        });
+
+        function renderCheckout() {
+            const cart = JSON.parse(localStorage.getItem('mh_cart')) || [];
+            const container = document.getElementById('checkout-items');
+            const totalEl = document.getElementById('checkout-total');
+            const whatsappBtn = document.getElementById('whatsapp-order-btn');
+
+            if (cart.length === 0) return;
+
+            container.innerHTML = '';
+            let total = 0;
+            let message = 'Hi Muhammad Hamza, I want to order:\n\n';
+
+            cart.forEach(item => {
+                const itemTotal = parseInt(item.price.replace(/[^\d]/g, '')) * item.quantity;
+                total += itemTotal;
+                message += `- ${item.name} (${item.quantity}x) - ${item.price}\n`;
+
+                container.innerHTML += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background: rgba(255,255,255,0.02); border-radius: 16px; border: 1px solid var(--border-light);">
+                        <div style="display: flex; items-center; gap: 15px;">
+                            <div style="font-size: 2rem;">${item.image || '📦'}</div>
+                            <div>
+                                <h4 style="margin: 0;">${item.name}</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0;">Quantity: ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div style="font-weight: bold; color: var(--diamond-primary);">${item.price}</div>
+                    </div>
+                `;
+            });
+
+            totalEl.innerText = `PKR ${total.toLocaleString()}`;
+
+            message += `\n*Total Amount: PKR ${total.toLocaleString()}*\n\nPlease share your payment details.`;
+            whatsappBtn.href = `https://wa.me/923076721558?text=${encodeURIComponent(message)}`;
+        }
+    </script>
+
+</body>
+
+</html>
